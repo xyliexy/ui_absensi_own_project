@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Absensi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { inter: ["Inter", "sans-serif"] },
+            colors: {
+              slate: {
+                750: "#3d4f6b",
+                850: "#2d3d55",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .progress-bar {
+        transition: width 0.4s ease;
+      }
+      .course-title {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .badge-hadir {
+        background-color: #d1fae5;
+        color: #065f46;
+      }
+      .badge-sakit {
+        background-color: #fef9c3;
+        color: #854d0e;
+      }
+      .badge-izin {
+        background-color: #dbeafe;
+        color: #1e40af;
+      }
+      .badge-alpha {
+        background-color: #fee2e2;
+        color: #991b1b;
+      }
+      tbody tr {
+        transition: background-color 0.15s ease;
+      }
+      tbody tr:hover {
+        background-color: #f0f4ff;
+      }
+      #toast {
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <nav
+      class="bg-[#3D4F6B] px-[30px] py-[14px] flex items-center justify-between"
+    >
+      <a href="">
+        <p class="text-[22px] font-bold text-white">ABSENSI KELAS</p>
+      </a>
+      <div class="flex items-center gap-3 text-white text-[15px]">
+        <img
+          src="photoProfile.jpeg"
+          alt="Photo Profil"
+          class="w-9 h-9 rounded-full object-cover border-2 border-white/40"
+        />
+        <a href="">Nadiyah</a>
+      </div>
+    </nav>
+    <!-- Navbar -->
+
+    <div class="flex min-h-screen">
+      <!-- Assidenya -->
+      <aside class="w-56 min-h-screen bg-[#3d4f6b] flex flex-col flex-shrink-0">
+        <!-- Main Menu -->
+        <div
+          class="px-5 pt-4 pb-1 text-[10px] font-semibold text-white/40 uppercase tracking-widest"
+        >
+          Bulan Absensi
+        </div>
+
+        <!-- bulan bulannya -->
+        <nav class="px-2.5 space-y-0.5">
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white bg-white/15 transition-all"
+          >
+            <i class="fa-regular fa-calendar"></i>
+            <span>Bulan ini</span>
+          </a>
+
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i class="fa-regular fa-calendar"></i>
+            <span>Desember</span>
+          </a>
+
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i class="fa-regular fa-calendar"></i>
+            <span>November</span>
+          </a>
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i class="fa-regular fa-calendar"></i>
+            <span>September</span>
+          </a>
+        </nav>
+
+        <!-- Absensi secara General Guru -->
+        <div
+          class="px-5 pt-4 pb-1 text-[10px] font-semibold text-white/40 uppercase tracking-widest"
+        >
+          Shortcut Lainnya
+        </div>
+
+        <!-- shortcutnya -->
+        <nav class="px-2.5 space-y-0.5">
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white bg-white/15 transition-all"
+          >
+            <i class="fa-regular fa-calendar"></i>
+            <span>Absensi</span>
+          </a>
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i class="fa-regular fa-envelope"></i>
+            <span>Perizinan</span>
+          </a>
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i class="fa-regular fa-clock"></i>
+            <span>Keterlambatan</span>
+          </a>
+        </nav>
+
+        <!-- Bottom -->
+        <div
+          class="mt-auto pt-3 border-t border-white/10 px-2.5 pb-4 space-y-0.5"
+        >
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i class="fas fa-cog w-4 text-center text-[13px]"></i>
+            <span>Pengaturan</span>
+          </a>
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i class="fas fa-question-circle w-4 text-center text-[13px]"></i>
+            <span>Bantuan</span>
+          </a>
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i class="fas fa-sign-out-alt w-4 text-center text-[13px]"></i>
+            <span>Keluar</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Konten Utama -->
+      <main class="flex-1 p-8">
+        <!-- Judul -->
+        <div class="mb-6">
+          <h1 class="text-xl font-bold text-gray-800">
+            Absensi Bulan <span>Januari</span>
+          </h1>
+          <p class="text-gray-400 text-sm mt-0.5" id="tanggal-sekarang"></p>
+        </div>
+
+        <!-- Form Isi Absen -->
+        <div
+          class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6"
+        >
+          <h2 class="text-sm font-semibold text-gray-700 mb-4">
+            Isi Absensi Hari Ini
+          </h2>
+
+          <!-- Keterangan & Kirim -->
+          <div class="flex gap-3 items-start">
+            <textarea
+              id="keterangan"
+              rows="1"
+              placeholder="Isi Code..."
+              class="flex-1 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#3D4F6B]/30 focus:border-[#3D4F6B] resize-none transition"
+            ></textarea>
+            <button
+              id="btn-kirim"
+              onclick="kirimAbsen()"
+              disabled
+              class="px-5 py-2.5 rounded-xl bg-[#3D4F6B] text-white font-semibold text-sm opacity-40 cursor-not-allowed transition-all duration-200 whitespace-nowrap"
+            >
+              <i class="fa-solid fa-paper-plane mr-1.5"></i> Masukkan
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabel Riwayat -->
+        <div
+          class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"
+        >
+          <div
+            class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-gray-100"
+          >
+            <h2 class="text-sm font-semibold text-gray-800">Riwayat Absensi</h2>
+            <div class="flex flex-wrap gap-2 text-xs font-semibold">
+              <span id="stat-hadir" class="badge-hadir px-2.5 py-1 rounded-full"
+                >Hadir: 0</span
+              >
+              <span id="stat-sakit" class="badge-sakit px-2.5 py-1 rounded-full"
+                >Sakit: 0</span
+              >
+              <span id="stat-izin" class="badge-izin px-2.5 py-1 rounded-full"
+                >Izin: 0</span
+              >
+              <span id="stat-alpha" class="badge-alpha px-2.5 py-1 rounded-full"
+                >Alpha: 0</span
+              >
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr
+                  class="bg-[#3D4F6B]/5 text-gray-500 text-xs uppercase tracking-wider"
+                >
+                  <th class="px-6 py-3 text-left font-semibold">Tanggal</th>
+                  <th class="px-6 py-3 text-left font-semibold">Hari</th>
+                  <th class="px-6 py-3 text-left font-semibold">Status</th>
+                  <th class="px-6 py-3 text-left font-semibold">Keterangan</th>
+                  <th class="px-6 py-3 text-left font-semibold">Pukul</th>
+                </tr>
+              </thead>
+              <tbody id="tabel-body"></tbody>
+            </table>
+
+            <!-- Empty state -->
+            <div
+              id="empty-state"
+              class="flex flex-col items-center justify-center py-12 text-gray-400"
+            >
+              <i
+                class="fa-regular fa-folder-open text-4xl mb-2 text-gray-300"
+              ></i>
+              <p class="text-sm font-medium">Belum ada riwayat absensi</p>
+              <p class="text-xs mt-0.5">
+                Isi absensimu di atas untuk mulai mencatat
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Toast -->
+    <div
+      id="toast"
+      class="fixed bottom-6 right-6 bg-[#3D4F6B] text-white text-sm px-5 py-3 rounded-xl shadow-lg flex items-center gap-3 opacity-0 pointer-events-none translate-y-2"
+    >
+      <i class="fa-solid fa-circle-check text-emerald-400"></i>
+      <span id="toast-msg"></span>
+    </div>
+
+    <script>
+      const hariList = [
+        "Minggu",
+        "Senin",
+        "Selasa",
+        "Rabu",
+        "Kamis",
+        "Jumat",
+        "Sabtu",
+      ];
+      const bulanList = [
+        "Januari",
+        "Februari",
+        "Maret",
+        "April",
+        "Mei",
+        "Juni",
+        "Juli",
+        "Agustus",
+        "September",
+        "Oktober",
+        "November",
+        "Desember",
+      ];
+
+      const now = new Date();
+      document.getElementById("tanggal-sekarang").textContent =
+        `${hariList[now.getDay()]}, ${now.getDate()} ${bulanList[now.getMonth()]} ${now.getFullYear()}`;
+
+      let statusDipilih = null;
+      let riwayat = JSON.parse(localStorage.getItem("riwayat_absen") || "[]");
+
+      const colorMap = {
+        Hadir: { border: "border-emerald-400", bg: "bg-emerald-50" },
+        Sakit: { border: "border-yellow-400", bg: "bg-yellow-50" },
+        Izin: { border: "border-blue-400", bg: "bg-blue-50" },
+        Alpha: { border: "border-red-400", bg: "bg-red-50" },
+      };
+      const badgeClass = {
+        Hadir: "badge-hadir",
+        Sakit: "badge-sakit",
+        Izin: "badge-izin",
+        Alpha: "badge-alpha",
+      };
+      const iconClass = {
+        Hadir: "fa-circle-check text-emerald-500",
+        Sakit: "fa-heart-pulse text-yellow-500",
+        Izin: "fa-file-lines text-blue-500",
+        Alpha: "fa-circle-xmark text-red-400",
+      };
+
+      function pilihStatus(status, el) {
+        statusDipilih = status;
+        document.querySelectorAll(".status-btn").forEach((btn) => {
+          const c = colorMap[btn.dataset.status];
+          btn.classList.remove(c.border, c.bg);
+          btn.classList.add("border-gray-200");
+        });
+        const c = colorMap[status];
+        el.classList.remove("border-gray-200");
+        el.classList.add(c.border, c.bg);
+        const btn = document.getElementById("btn-kirim");
+        btn.disabled = false;
+        btn.classList.remove("opacity-40", "cursor-not-allowed");
+        btn.classList.add("hover:bg-[#2d3d55]");
+      }
+
+      function kirimAbsen() {
+        if (!statusDipilih) return;
+        const d = new Date();
+        const ket = document.getElementById("keterangan").value.trim();
+        riwayat.unshift({
+          tanggal: `${d.getDate()} ${bulanList[d.getMonth()]} ${d.getFullYear()}`,
+          hari: hariList[d.getDay()],
+          status: statusDipilih,
+          keterangan: ket || "-",
+          waktu: `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`,
+        });
+        localStorage.setItem("riwayat_absen", JSON.stringify(riwayat));
+        renderTabel();
+        updateStat();
+        showToast(`Absensi "${statusDipilih}" berhasil dicatat!`);
+        statusDipilih = null;
+        document.getElementById("keterangan").value = "";
+        document.querySelectorAll(".status-btn").forEach((btn) => {
+          const c = colorMap[btn.dataset.status];
+          btn.classList.remove(c.border, c.bg);
+          btn.classList.add("border-gray-200");
+        });
+        const kirimBtn = document.getElementById("btn-kirim");
+        kirimBtn.disabled = true;
+        kirimBtn.classList.add("opacity-40", "cursor-not-allowed");
+        kirimBtn.classList.remove("hover:bg-[#2d3d55]");
+      }
+
+      function renderTabel() {
+        const tbody = document.getElementById("tabel-body");
+        const empty = document.getElementById("empty-state");
+        if (riwayat.length === 0) {
+          tbody.innerHTML = "";
+          empty.classList.remove("hidden");
+          return;
+        }
+        empty.classList.add("hidden");
+        tbody.innerHTML = riwayat
+          .map(
+            (r, i) => `
+          <tr class="${i % 2 === 0 ? "bg-white" : "bg-gray-50/60"}">
+            <td class="px-6 py-3 text-gray-400 font-medium">${i + 1}</td>
+            <td class="px-6 py-3 text-gray-700 font-medium">${r.tanggal}</td>
+            <td class="px-6 py-3 text-gray-500">${r.hari}</td>
+            <td class="px-6 py-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${badgeClass[r.status]}">
+                <i class="fa-solid ${iconClass[r.status]} text-[10px]"></i>${r.status}
+              </span>
+            </td>
+            <td class="px-6 py-3 text-gray-500 text-xs">${r.keterangan}</td>
+            <td class="px-6 py-3 text-gray-400 text-xs">${r.waktu}</td>
+          </tr>
+        `,
+          )
+          .join("");
+      }
+
+      function updateStat() {
+        const count = { Hadir: 0, Sakit: 0, Izin: 0, Alpha: 0 };
+        riwayat.forEach((r) => count[r.status]++);
+        document.getElementById("stat-hadir").textContent =
+          `Hadir: ${count.Hadir}`;
+        document.getElementById("stat-sakit").textContent =
+          `Sakit: ${count.Sakit}`;
+        document.getElementById("stat-izin").textContent =
+          `Izin: ${count.Izin}`;
+        document.getElementById("stat-alpha").textContent =
+          `Alpha: ${count.Alpha}`;
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        document.getElementById("toast-msg").textContent = msg;
+        t.classList.remove("opacity-0", "translate-y-2", "pointer-events-none");
+        t.classList.add("opacity-100", "translate-y-0");
+        setTimeout(() => {
+          t.classList.add("opacity-0", "translate-y-2", "pointer-events-none");
+          t.classList.remove("opacity-100", "translate-y-0");
+        }, 3000);
+      }
+
+      renderTabel();
+      updateStat();
+    </script>
+  </body>
+</html>

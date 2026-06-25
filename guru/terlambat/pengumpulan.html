@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Pengumpulan Sanksi - Murid</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { inter: ["Inter", "sans-serif"] },
+            colors: {
+              slate: { 750: "#3d4f6b", 850: "#2d3d55" },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+
+      /* Input focus ring */
+      .form-input:focus {
+        outline: none;
+        border-color: #3d4f6b;
+        box-shadow: 0 0 0 3px rgba(61, 79, 107, 0.12);
+      }
+
+      /* File drop zone */
+      #drop-zone {
+        transition:
+          border-color 0.2s ease,
+          background-color 0.2s ease;
+      }
+      #drop-zone.drag-over {
+        border-color: #3d4f6b;
+        background-color: rgba(61, 79, 107, 0.05);
+      }
+
+      /* Radio card */
+      .jenis-card input:checked + label {
+        border-color: #3d4f6b;
+        background-color: rgba(61, 79, 107, 0.06);
+        color: #3d4f6b;
+      }
+      .jenis-card input:checked + label .jenis-icon {
+        background-color: #3d4f6b;
+        color: white;
+      }
+
+      /* Toast */
+      #toast {
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <div class="flex min-h-screen">
+      <aside class="w-56 min-h-screen bg-[#3d4f6b] flex flex-col flex-shrink-0">
+        <!-- Brand -->
+        <div
+          class="px-5 py-6 text-xl font-bold text-white border-b border-white/10 tracking-wide"
+        >
+          Absensi Kelas
+        </div>
+
+        <!-- User -->
+        <div
+          class="flex items-center gap-2.5 px-5 py-4 border-b border-white/10"
+        >
+          <img
+            src="https://ui-avatars.com/api/?name=Budi+Santoso&background=5a7fa8&color=fff&size=80"
+            alt="Avatar"
+            class="w-9 h-9 rounded-full object-cover flex-shrink-0"
+          />
+          <div class="flex-1 min-w-0">
+            <div class="text-[12.5px] font-semibold text-white leading-tight">
+              Budi Santoso
+            </div>
+            <div class="text-[10.5px] text-white/50 truncate">
+              budi@sekolah.id
+            </div>
+          </div>
+          <i class="fas fa-chevron-down text-white/40 text-[10px]"></i>
+        </div>
+
+        <!-- Main Menu -->
+        <div
+          class="px-5 pt-4 pb-1 text-[10px] font-semibold text-white/40 uppercase tracking-widest"
+        >
+          Kelas Saya
+        </div>
+
+        <nav class="px-2.5 space-y-0.5">
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i class="fas fa-home w-4 text-center text-[13px]"></i>
+            <span>Dashboard</span>
+          </a>
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i class="fas fa-book-open w-4 text-center text-[13px]"></i>
+            <span>Absensi Kelas Saya</span>
+          </a>
+
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white bg-white/15 transition-all"
+          >
+            <i class="fas fa-clipboard-list w-4 text-center text-[13px]"></i>
+            <span>Laporan Keterlambatan</span>
+          </a>
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i class="fas fa-clipboard-list w-4 text-center text-[13px]"></i>
+            <span>Laporan Perizinan</span>
+          </a>
+        </nav>
+
+        <!-- Absensi secara General Guru -->
+        <div
+          class="px-5 pt-4 pb-1 text-[10px] font-semibold text-white/40 uppercase tracking-widest"
+        >
+          Laporan Kelas Lainnya
+        </div>
+        <nav class="px-2.5 space-y-0.5">
+          <button
+            onclick="toggle(this)"
+            class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i
+              class="fa-solid fa-chalkboard-user w-4 text-center text-[13px]"
+            ></i>
+            <span>Kelas VII</span>
+          </button>
+          <!-- mulai drop downnya -->
+          <div
+            class="submenu max-h-0 overflow-hidden transition-all duration-300"
+          >
+            <a
+              href=""
+              class="flex items-center px-5 pt-2 pb-2 gap-2.5 text-[10px] text-white/40 hover:text-white/80"
+            >
+              <i class="fas fa-clipboard-list w-4 text-center text-[13px]"></i>
+              <span class="font-semibold uppercase tracking-widest">
+                Absensi
+              </span>
+            </a>
+            <a
+              href=""
+              class="flex items-center px-5 pt-2 pb-2 gap-2.5 text-[10px] text-white/40 hover:text-white/80"
+            >
+              <i class="fas fa-clipboard-list w-4 text-center text-[13px]"></i>
+              <span class="font-semibold uppercase tracking-widest">
+                Keterlambatan
+              </span>
+            </a>
+            <a
+              href=""
+              class="flex items-center px-5 pt-2 pb-2 gap-2.5 text-[10px] text-white/40 hover:text-white/80"
+            >
+              <i class="fas fa-clipboard-list w-4 text-center text-[13px]"></i>
+              <span class="font-semibold uppercase tracking-widest">
+                Perizinan
+              </span>
+            </a>
+          </div>
+          <!-- End Dropdown -->
+
+          <!-- kelas VIII -->
+          <button
+            onclick="toggle(this)"
+            class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i
+              class="fa-solid fa-chalkboard-user w-4 text-center text-[13px]"
+            ></i>
+            <span>Kelas VIII</span>
+          </button>
+          <!-- mulai drop downnya -->
+          <div
+            class="submenu max-h-0 overflow-hidden transition-all duration-300"
+          >
+            <a
+              href=""
+              class="flex items-center px-5 pt-2 pb-2 gap-2.5 text-[10px] text-white/40 hover:text-white/80"
+            >
+              <i class="fas fa-clipboard-list w-4 text-center text-[13px]"></i>
+              <span class="font-semibold uppercase tracking-widest">
+                Absensi
+              </span>
+            </a>
+            <a
+              href=""
+              class="flex items-center px-5 pt-2 pb-2 gap-2.5 text-[10px] text-white/40 hover:text-white/80"
+            >
+              <i class="fas fa-clipboard-list w-4 text-center text-[13px]"></i>
+              <span class="font-semibold uppercase tracking-widest">
+                Keterlambatan
+              </span>
+            </a>
+            <a
+              href=""
+              class="flex items-center px-5 pt-2 pb-2 gap-2.5 text-[10px] text-white/40 hover:text-white/80"
+            >
+              <i class="fas fa-clipboard-list w-4 text-center text-[13px]"></i>
+              <span class="font-semibold uppercase tracking-widest">
+                Perizinan
+              </span>
+            </a>
+          </div>
+          <!-- End Dropdown -->
+
+          <!-- mulai kelas IX -->
+          <button
+            onclick="toggle(this)"
+            class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i
+              class="fa-solid fa-chalkboard-user w-4 text-center text-[13px]"
+            ></i>
+            <span>Kelas IX</span>
+          </button>
+          <!-- mulai drop downnya -->
+          <div
+            class="submenu max-h-0 overflow-hidden transition-all duration-300"
+          >
+            <button
+              href=""
+              class="flex items-center px-5 pt-2 pb-2 gap-2.5 text-[10px] text-white/40 hover:text-white/80"
+            >
+              <i class="fas fa-clipboard-list w-4 text-center text-[13px]"></i>
+              <span class="font-semibold uppercase tracking-widest">
+                Absensi
+              </span>
+            </button>
+            <a
+              href=""
+              class="flex items-center px-5 pt-2 pb-2 gap-2.5 text-[10px] text-white/40 hover:text-white/80"
+            >
+              <i class="fas fa-clipboard-list w-4 text-center text-[13px]"></i>
+              <span class="font-semibold uppercase tracking-widest">
+                Keterlambatan
+              </span>
+            </a>
+            <a
+              href=""
+              class="flex items-center px-5 pt-2 pb-2 gap-2.5 text-[10px] text-white/40 hover:text-white/80"
+            >
+              <i class="fas fa-clipboard-list w-4 text-center text-[13px]"></i>
+              <span class="font-semibold uppercase tracking-widest">
+                Perizinan
+              </span>
+            </a>
+          </div>
+          <!-- End Dropdown -->
+        </nav>
+
+        <!-- Labels -->
+        <div class="flex items-center justify-between px-5 pt-5 pb-1">
+          <span
+            class="text-[10px] font-semibold text-white/40 uppercase tracking-widest"
+            >Kelas-kelas</span
+          >
+          <i
+            class="fas fa-plus text-white/40 text-[11px] cursor-pointer hover:text-white/70 transition-colors"
+          ></i>
+        </div>
+        <div class="px-2.5 space-y-0.5">
+          <div
+            class="flex items-center gap-2.5 px-3 py-1.5 text-[12.5px] text-white/60 hover:text-white/80 transition-colors"
+          >
+            <span class="w-2 h-2 rounded-full bg-blue-300 flex-shrink-0"></span>
+            <span>Kelas VII</span>
+          </div>
+          <div
+            class="flex items-center gap-2.5 px-3 py-1.5 text-[12.5px] text-white/60 hover:text-white/80 transition-colors"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-green-300 flex-shrink-0"
+            ></span>
+            <span>Kelas VIII</span>
+          </div>
+          <div
+            class="flex items-center gap-2.5 px-3 py-1.5 text-[12.5px] text-white/60 hover:text-white/80 transition-colors"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-green-300 flex-shrink-0"
+            ></span>
+            <span>Kelas IX</span>
+          </div>
+        </div>
+
+        <!-- Bottom -->
+        <div
+          class="mt-auto pt-3 border-t border-white/10 px-2.5 pb-4 space-y-0.5"
+        >
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i class="fas fa-cog w-4 text-center text-[13px]"></i>
+            <span>Pengaturan</span>
+          </a>
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i class="fas fa-question-circle w-4 text-center text-[13px]"></i>
+            <span>Bantuan</span>
+          </a>
+          <a
+            href="#"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-all"
+          >
+            <i class="fas fa-sign-out-alt w-4 text-center text-[13px]"></i>
+            <span>Keluar</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Konten Utama -->
+      <main class="flex-1 p-8">
+        <!-- Breadcrumb + Judul -->
+        <div class="mb-6">
+          <a
+            href="../keterlambat.html"
+            class="inline-flex items-center gap-2 text-[#3D4F6B] text-sm font-medium hover:underline mb-2"
+          >
+            <i class="fa-solid fa-arrow-left text-xs"></i> Kembali ke
+            Keterlambatan
+          </a>
+          <h1 class="text-xl font-bold text-gray-800 mt-5">Detail Sanksi</h1>
+          <p class="text-gray-400 text-sm mt-0.5" id="tanggal-sekarang"></p>
+        </div>
+
+        <form id="form-izin" onsubmit="kirimForm(event)" novalidate>
+          <div class="grid grid-cols-1 gap-6">
+            <!-- Card Terkumpul -->
+            <div
+              class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6"
+            >
+              <!-- Header card -->
+              <div class="flex items-center gap-3 mb-5">
+                <div
+                  class="w-10 h-10 rounded-xl bg-[#3D4F6B]/10 flex items-center justify-center"
+                >
+                  <i
+                    class="fa-regular fa-folder-open text-[#3D4F6B] text-lg"
+                  ></i>
+                </div>
+                <div>
+                  <h2 class="text-sm font-semibold text-gray-800">
+                    File Terkumpul
+                  </h2>
+                  <p class="text-xs text-gray-400">
+                    Bukti pengumpulan sanksi dari murid
+                  </p>
+                </div>
+              </div>
+
+              <!-- Link Drive -->
+              <p class="block text-xs font-semibold text-gray-600 mb-1.5">
+                Link Drive
+              </p>
+              <div class="flex gap-2 mb-5">
+                <input
+                  id="nama"
+                  type="text"
+                  value="https://drive.google.com/file/d/contoh-link-sanksi"
+                  class="form-input flex-1 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-500 transition bg-gray-50"
+                  readonly
+                />
+                <a
+                  href="https://drive.google.com/file/d/contoh-link-sanksi"
+                  target="_blank"
+                  class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#3D4F6B] text-white text-xs font-semibold hover:bg-[#2d3d55] transition-colors whitespace-nowrap"
+                >
+                  <i
+                    class="fa-solid fa-arrow-up-right-from-square text-[11px]"
+                  ></i>
+                  Buka
+                </a>
+              </div>
+
+              <!-- Label File/Gambar -->
+              <p class="block text-xs font-semibold text-gray-600 mb-3">
+                File / Gambar
+              </p>
+
+              <!-- Preview Grid -->
+              <div class="grid grid-cols-2 gap-4">
+                <!-- Preview 1 -->
+                <div
+                  class="group relative rounded-xl overflow-hidden border border-gray-200 bg-gray-50 shadow-sm"
+                >
+                  <img
+                    src="pengumpulanSanksi (1).jpeg"
+                    alt="Bukti Sanksi 1"
+                    class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <!-- Overlay -->
+                  <div
+                    class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100"
+                  >
+                    <button
+                      type="button"
+                      onclick="bukaModal('pengumpulanSanksi (1).jpeg')"
+                      class="w-9 h-9 rounded-full bg-white/90 flex items-center justify-center text-gray-700 hover:bg-white transition shadow"
+                      title="Lihat"
+                    >
+                      <i class="fa-solid fa-magnifying-glass-plus text-sm"></i>
+                    </button>
+                    <a
+                      href="pengumpulanSanksi (1).jpeg"
+                      download
+                      class="w-9 h-9 rounded-full bg-white/90 flex items-center justify-center text-gray-700 hover:bg-white transition shadow"
+                      title="Download"
+                    >
+                      <i class="fa-solid fa-download text-sm"></i>
+                    </a>
+                  </div>
+                  <!-- Info bar -->
+                  <div class="px-3 py-2 border-t border-gray-100 bg-white">
+                    <p class="text-xs font-semibold text-gray-700 truncate">
+                      pengumpulanSanksi (1).jpeg
+                    </p>
+                    <p class="text-[10px] text-gray-400 mt-0.5">
+                      128 KB &bull; Gambar
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Preview 2 -->
+                <div
+                  class="group relative rounded-xl overflow-hidden border border-gray-200 bg-gray-50 shadow-sm"
+                >
+                  <img
+                    src="pengumpulanSanksi (2).jpeg"
+                    alt="Bukti Sanksi 2"
+                    class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <!-- Overlay -->
+                  <div
+                    class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100"
+                  >
+                    <button
+                      type="button"
+                      onclick="bukaModal('pengumpulanSanksi (2).jpeg')"
+                      class="w-9 h-9 rounded-full bg-white/90 flex items-center justify-center text-gray-700 hover:bg-white transition shadow"
+                      title="Lihat"
+                    >
+                      <i class="fa-solid fa-magnifying-glass-plus text-sm"></i>
+                    </button>
+                    <a
+                      href="pengumpulanSanksi (2).jpeg"
+                      download
+                      class="w-9 h-9 rounded-full bg-white/90 flex items-center justify-center text-gray-700 hover:bg-white transition shadow"
+                      title="Download"
+                    >
+                      <i class="fa-solid fa-download text-sm"></i>
+                    </a>
+                  </div>
+                  <!-- Info bar -->
+                  <div class="px-3 py-2 border-t border-gray-100 bg-white">
+                    <p class="text-xs font-semibold text-gray-700 truncate">
+                      pengumpulanSanksi (2).jpeg
+                    </p>
+                    <p class="text-[10px] text-gray-400 mt-0.5">
+                      246 KB &bull; Gambar
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal Zoom -->
+          <div
+            id="img-modal"
+            onclick="tutupModal()"
+            class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-6 cursor-zoom-out"
+          >
+            <img
+              id="modal-img"
+              src=""
+              alt="Preview"
+              class="max-w-full max-h-full rounded-2xl shadow-2xl object-contain"
+            />
+          </div>
+
+          <script>
+            function bukaModal(src) {
+              document.getElementById("modal-img").src = src;
+              document.getElementById("img-modal").classList.remove("hidden");
+            }
+            function tutupModal() {
+              document.getElementById("img-modal").classList.add("hidden");
+            }
+          </script>
+          <script>
+            function toggle(btn) {
+              const submenu = btn.nextElementSibling;
+              const chevron = btn.querySelector(".chevron");
+              const isOpen = submenu.classList.contains("max-h-40");
+
+              submenu.classList.toggle("max-h-0", isOpen);
+              submenu.classList.toggle("max-h-40", !isOpen);
+              chevron.style.transform = isOpen ? "" : "rotate(180deg)";
+            }
+          </script>
+        </form>
+      </main>
+    </div>
+  </body>
+</html>
